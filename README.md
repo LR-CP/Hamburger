@@ -17,7 +17,6 @@ A Linux Kernel Module (LKM) created to explore the fundamentals of character dev
 ### Prerequisites
 
 You need a running Linux system with the kernel headers installed.
-
 ```
 # For Debian/Ubuntu
 sudo apt update
@@ -28,7 +27,6 @@ sudo pacman -S build-essential linux-headers-$(uname -r)
 
 # For Fedora/RHEL/CentOS
 sudo dnf install kernel-devel
-
 ```
 
 ### Build and Load
@@ -36,9 +34,8 @@ sudo dnf install kernel-devel
 1.  **Clone the Repository:**
 
     ```
-    git clone [your_repo_url]
+    git clone https://github.com/LR-CP/Hamburger.git
     cd hamburger
-
     ```
 
 2.  **Compile the Module and Test Program:**
@@ -46,7 +43,6 @@ sudo dnf install kernel-devel
 
     ```
     make all
-
     ```
 
 3.  **Install/Load the Module:**
@@ -54,7 +50,6 @@ sudo dnf install kernel-devel
 
     ```
     sudo make install
-
     ```
 
 ## 🚀 Usage
@@ -64,14 +59,11 @@ The device is now available at `/dev/hamburger`.
 ### 1\. Initial Read (ASCII Art)
 
 The first read after loading the module prints the delicious ASCII art:
-
 ```
 cat /dev/hamburger
-
 ```
 
 **Expected Output:**
-
 ```
   _    _                 _                               
  | |  | |               | |                              
@@ -81,29 +73,23 @@ cat /dev/hamburger
  |_|  |_|\\__,_|_| |_| |_|_.__/ \\__,_|_|  \\__, |\\___|_|   
                                           __/ |          
                                          |___/           
-
 ```
 
 ### 2\. Write Data
 
 Write a custom message to the device. 
-
 ```
 echo -n "Welcome!" > /dev/hamburger
-
 ```
 
 ### 3\. Read Saved Data
 
 The device now returns a message.
-
 ```
 cat /dev/hamburger
-
 ```
 
 **Expected Output:**
-
 ```
   _    _                 _                               
  | |  | |               | |                              
@@ -113,25 +99,20 @@ cat /dev/hamburger
  |_|  |_|\\__,_|_| |_| |_|_.__/ \\__,_|_|  \\__, |\\___|_|   
                                           __/ |          
                                          |___/           
-
 ```
 
 ### 4\. User-Space Test Program
 
 The `main` program demonstrates opening the device for read/write, reading the initial art, writing a new buffer, and reading the new buffer back.
-
 ```
 ./main
-
 ```
 
 ## 🧹 Cleanup
 
 To remove the module from the kernel:
-
 ```
 sudo make uninstall
-
 ```
 
 (You may also need to run `sudo rm /dev/hamburger` if the `device_destroy` call fails to clean up the node, though this is usually handled by `udev`).

@@ -1,11 +1,11 @@
 /**
  * @file hamburger.c
  * @author Lucas Ricciardi
- * @date [Current Date]
- * @brief A playful and educational Linux Character Device Driver (Chardev)
+ * @date 2025-12-01
+ * @brief A for-fun Linux Character Device Driver (Chardev)
  *
  * This module registers a device named "hamburger" that initially outputs
- * ASCII art and subsequently acts as a simple read/write buffer. It is designed
+ * ASCII art and subsequently acts as a simple read buffer. It is designed
  * to illustrate the basic concepts of kernel module loading, device registration,
  * and standard file operations (open, close, read, write).
  */
